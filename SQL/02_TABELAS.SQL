@@ -24,3 +24,47 @@ CREATE TABLE conta (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE cartao (
+    id_cartao INT AUTO_INCREMENT PRIMARY KEY,
+    id_conta INT NOT NULL,
+    numero_cartao CHAR(16) NOT NULL UNIQUE,
+    validade DATE NOT NULL,
+    cvv CHAR(3) NOT NULL,
+    tipo ENUM('DEBITO', 'CREDITO') NOT NULL,
+    limite_credito DECIMAL(15,2) DEFAULT 0.00,
+    status ENUM('ATIVO', 'BLOQUEADO', 'CANCELADO') NOT NULL DEFAULT 'ATIVO',
+
+    CONSTRAINT fk_cartao_conta
+        FOREIGN KEY (id_conta)
+        REFERENCES conta(id_conta)
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE transacao (
+    id_transacao BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_conta INT NOT NULL,
+    id_cartao INT,
+    valor DECIMAL(15,2) NOT NULL,
+    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    tipo ENUM('COMPRA', 'SAQUE', 'TRANSFERENCIA', 'PAGAMENTO') NOT NULL,
+    canal ENUM('APP', 'SITE', 'ATM', 'POS') NOT NULL,
+    cidade VARCHAR(100),
+    estado CHAR(2),
+    pais CHAR(2) DEFAULT 'BR',
+    status ENUM('APROVADA', 'NEGADA', 'PENDENTE', 'CANCELADA') NOT NULL DEFAULT 'PENDENTE',
+
+    CONSTRAINT fk_transacao_conta
+        FOREIGN KEY (id_conta)
+        REFERENCES conta(id_conta),
+
+    CONSTRAINT fk_transacao_cartao
+        FOREIGN KEY (id_cartao)
+        REFERENCES cartao(id_cartao)
+        
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
