@@ -68,3 +68,47 @@ CREATE TABLE transacao (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE dispositivo (
+    id_dispositivo INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    tipo ENUM('CELULAR', 'TABLET', 'COMPUTADOR') NOT NULL,
+    fabricante VARCHAR(50),
+    modelo VARCHAR(100),
+    sistema_operacional VARCHAR(50),
+    identificador CHAR(64) NOT NULL UNIQUE,
+    ip_ultimo_acesso VARCHAR(45),
+    data_primeiro_acesso DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    data_ultimo_acesso DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('ATIVO', 'BLOQUEADO') NOT NULL DEFAULT 'ATIVO',
+
+    CONSTRAINT fk_dispositivo_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente)
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE login (
+    id_login BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    id_dispositivo INT NOT NULL,
+    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ip VARCHAR(45),
+    localizacao VARCHAR(100),
+    status ENUM('SUCESSO', 'FALHA', 'BLOQUEADO') NOT NULL DEFAULT 'SUCESSO',
+
+    CONSTRAINT fk_login_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente),
+
+    CONSTRAINT fk_login_dispositivo
+        FOREIGN KEY (id_dispositivo)
+        REFERENCES dispositivo(id_dispositivo)
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
