@@ -112,3 +112,43 @@ CREATE TABLE login (
 ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE beneficiario (
+    id_beneficiario INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    documento CHAR(14) NOT NULL,
+    tipo_conta ENUM('CORRENTE', 'POUPANCA') NOT NULL,
+    banco VARCHAR(100) NOT NULL,
+    agencia CHAR(4),
+    numero_conta VARCHAR(20),
+    chave_pix VARCHAR(100),
+    status ENUM('ATIVO', 'BLOQUEADO') NOT NULL DEFAULT 'ATIVO'
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
+
+
+CCREATE TABLE cliente_beneficiario (
+
+    id_cliente INT NOT NULL,
+    id_beneficiario INT NOT NULL,
+
+    data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    status ENUM('ATIVO', 'BLOQUEADO') NOT NULL DEFAULT 'ATIVO',
+
+    PRIMARY KEY (id_cliente, id_beneficiario),
+
+    CONSTRAINT fk_cliente_beneficiario_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente),
+
+    CONSTRAINT fk_cliente_beneficiario_beneficiario
+        FOREIGN KEY (id_beneficiario)
+        REFERENCES beneficiario(id_beneficiario)
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
