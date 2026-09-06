@@ -152,3 +152,66 @@ CCREATE TABLE cliente_beneficiario (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE registro (
+
+    id_registro BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    id_cliente INT NOT NULL,
+    id_login BIGINT,
+    id_dispositivo INT,
+    id_transacao BIGINT,
+    id_beneficiario INT,
+
+    tipo_evento ENUM(
+        'LOGIN_SUCESSO',
+        'LOGIN_FALHO',
+        'NOVO_DISPOSITIVO',
+        'BENEFICIARIO_CADASTRADO',
+        'BENEFICIARIO_BLOQUEADO',
+        'TRANSACAO_REALIZADA',
+        'TRANSACAO_NEGADA',
+        'CONTA_BLOQUEADA'
+    ) NOT NULL,
+
+    descricao VARCHAR(255),
+
+    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    severidade ENUM(
+        'BAIXA',
+        'MEDIA',
+        'ALTA',
+        'CRITICA'
+    ) NOT NULL DEFAULT 'BAIXA',
+
+    CONSTRAINT fk_registro_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_registro_login
+        FOREIGN KEY (id_login)
+        REFERENCES login(id_login)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_registro_dispositivo
+        FOREIGN KEY (id_dispositivo)
+        REFERENCES dispositivo(id_dispositivo)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_registro_transacao
+        FOREIGN KEY (id_transacao)
+        REFERENCES transacao(id_transacao)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_registro_beneficiario
+        FOREIGN KEY (id_beneficiario)
+        REFERENCES beneficiario(id_beneficiario)
+        ON DELETE RESTRICT
+
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
